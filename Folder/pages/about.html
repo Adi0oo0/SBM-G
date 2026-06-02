@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBM&G | About Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Folder/styling/style.css">
+  <style>
+    /* Unique layout styles for About page */
+    .about-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+    .about-image {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-text h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .about-text p {
+      color: #a0a0a0;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .about-split { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-image { order: -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">SBM<span class="logo-accent">&</span>G</a>
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="../../index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="quote.html" class="nav-link">Quote</a></li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="products.html" class="action-icon" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i><span class="cart-badge">0</span>
+        </a>
+        <a href="#" class="action-icon" aria-label="Profile"><i class="fa-regular fa-user"></i></a>
+        <button class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="ripple-bg"></div>
+
+  <main>
+    <section class="hero-section" style="min-height: 50vh;">
+      <div class="hero-container">
+        <span class="hero-tag">Our Philosophy</span>
+        <h1 class="hero-title">Engineering Perfection for the Built Environment</h1>
+        <p class="hero-subtitle">We believe that the materials shaping your space define the quality of your work. SBM&G was founded on a singular obsession: sourcing, refining, and delivering architectural perfection.</p>
+      </div>
+    </section>
+
+    <section class="section-container" style="padding-top: 0;">
+      <div class="about-split">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1541888051515-b924874f63c4?auto=format&fit=crop&w=800&q=80" alt="SBM&G Manufacturing">
+        </div>
+        <div class="about-text">
+          <span class="sub-heading">The Origin</span>
+          <h2>A Heritage of Precision</h2>
+          <p>SBM&G began as a boutique architectural sourcing firm bridging the gap between raw, monolithic natural stone and the refined needs of modern builders, developers, and designers. We grew frustrated with the compromised quality and obscure supply chains of the global stone market.</p>
+          <p>Today, we operate globally, offering a curated database of marbles, granites, and elite workspace hardware. By combining traditional masonry inspection standards with modern supply-chain logistics, we deliver uncompromised materials straight to your project site.</p>
+          <a href="quote.html" class="btn btn-secondary" style="margin-top: 1rem;">View Our Supply Chain</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="sub-heading">What Drives Us</span>
+          <h2 class="section-title">Our Core Tenets</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+            <h3>Material Integrity</h3>
+            <p>Every slab and component is tested for density, compressive strength, and structural purity. We do not compromise on the base material.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h3>Sustainable Sourcing</h3>
+            <p>We partner exclusively with quarries and manufacturers that employ closed-loop water systems and ethical labor practices.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3>Logistical Precision</h3>
+            <p>Our heavy-freight networks ensure that fragile, ultra-premium goods are delivered securely, transparently, and exactly on schedule.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="quote-banner">
+        <div class="quote-banner-content">
+          <h2>Ready to Build Something Extraordinary?</h2>
+          <p>Partner with us for your next commercial development, residential fit-out, or enterprise workspace configuration.</p>
+        </div>
+        <div class="quote-banner-action">
+          <a href="contact.html" class="btn btn-primary">Partner with Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 SBM&G E-Commerce. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="Folder/scripts/script.js"></script>
+  <script type="module" src="Folder/scripts/ripplegrid.js"></script>
+</body>
+</html>

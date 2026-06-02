@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBM&G | Premium Gallery & Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Folder/styling/style.css">
+  <link rel="stylesheet" href="Folder/styling/products.css">
+</head>
+<body>
+
+  <header class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">SBM<span class="logo-accent">&</span>G</a>
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="../../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="products.html" class="nav-link active">Products</a></li>
+          <li class="nav-item"><a href="quote.html" class="nav-link">Quote</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="action-icon" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cart-counter">0</span>
+        </a>
+        <a href="#" class="action-icon" aria-label="Profile">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="ripple-bg"></div>
+
+  <main class="products-layout-wrapper">
+    
+    <section class="gallery-intro text-center">
+      <span class="sub-heading">Architectural Systems & Textures</span>
+      <h1 class="gallery-main-title">Premium Surface Gallery</h1>
+      <p class="gallery-subtitle">Browse through our hand-picked engineering variants. Filter by profile classifications, locations, or tags to find the perfect slab.</p>
+    </section>
+
+    <!-- Advanced Filter Controls -->
+    <section class="filter-section-wrapper" id="product-all-gallery">
+      <div class="filter-header">
+        <button id="toggle-filter-panel-btn" class="btn btn-secondary filter-toggle-btn">
+          <i class="fa-solid fa-sliders"></i> <span id="filter-btn-text">Show Advanced Filters</span>
+        </button>
+      </div>
+
+      <div id="advanced-filter-panel" class="advanced-filter-panel hidden">
+        <div class="filter-group">
+          <h4 class="filter-group-title"><i class="fa-solid fa-layer-group"></i> Material Type</h4>
+          <div class="filter-options">
+            <button class="filter-chip" data-type="category" data-val="marble">Marbles</button>
+            <button class="filter-chip" data-type="category" data-val="granite">Granites</button>
+            <button class="filter-chip" data-type="category" data-val="tile">Quartz & Tiles</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-group-title"><i class="fa-solid fa-house"></i> Ideal Location</h4>
+          <div class="filter-options">
+            <button class="filter-chip" data-type="location" data-val="kitchen">Kitchen</button>
+            <button class="filter-chip" data-type="location" data-val="bathroom">Bathroom</button>
+            <button class="filter-chip" data-type="location" data-val="living">Living Room</button>
+            <button class="filter-chip" data-type="location" data-val="outdoor">Outdoor</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-group-title"><i class="fa-solid fa-tags"></i> Properties & Tags</h4>
+          <div class="filter-options" id="dynamic-tags-container">
+            <!-- JS injects tags here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-display-section">
+      <div class="gallery-grid" id="products-gallery-container"></div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <section class="detail-modal-overlay" id="product-detail-modal" role="dialog" aria-modal="true">
+      <div class="modal-card-body">
+        <button class="modal-close-btn" id="close-modal-trigger" aria-label="Close panel">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        
+        <div class="modal-split-layout">
+          <div class="modal-media-frame">
+            <div class="main-image-container">
+              <img id="modal-display-img" src="" alt="Product Image">
+              <span class="modal-img-tag" id="modal-display-tag"></span>
+            </div>
+            <div class="modal-thumbnails-container" id="modal-thumbnails">
+              </div>
+          </div>
+
+          <div class="modal-specs-frame">
+            <h2 id="modal-product-title">Product Title</h2>
+            <div class="modal-price-row">
+              <span class="modal-price" id="modal-product-price">$0.00</span>
+              <span class="stock-status"><i class="fa-solid fa-circle-check"></i> Factory Ready</span>
+            </div>
+
+            <!-- Tags row -->
+            <div class="modal-tags-row" id="modal-tags"></div>
+            
+            <!-- Interactive Options Box -->
+            <div class="modal-interactive-box">
+              
+              <!-- Color Selection -->
+              <div class="interactive-row">
+                <label class="interactive-label">Select Tint <span id="selected-color-label"></span></label>
+                <div class="color-swatches" id="modal-color-swatches"></div>
+              </div>
+
+              <!-- Size Selection -->
+              <div class="interactive-row">
+                <label class="interactive-label">Cut Size</label>
+                <div class="size-pills" id="modal-size-pills"></div>
+              </div>
+
+              <!-- Thickness Slider -->
+              <div class="interactive-row">
+                <label class="interactive-label">Custom Thickness (<span id="thickness-display">20</span>mm)</label>
+                <input type="range" id="modal-thickness-slider" class="styled-slider" min="10" max="40" value="20" step="2">
+              </div>
+              
+            </div>
+
+            <div class="tabs-header-row">
+              <button class="tab-toggle-btn active" data-tab="specs">Technical Specs</button>
+              <button class="tab-toggle-btn" data-tab="types">Finish Types</button>
+              <button class="tab-toggle-btn" data-tab="about">Material Info</button>
+            </div>
+
+            <div class="tabs-contents-wrapper">
+              <div class="tab-content-panel active" id="tab-panel-specs">
+                <table class="specs-table">
+                  <tr><th>Compressive Strength</th><td id="spec-strength">N/A</td></tr>
+                  <tr><th>Water Absorption Rate</th><td id="spec-absorption">N/A</td></tr>
+                  <tr><th>Density Rating</th><td id="spec-density">N/A</td></tr>
+                </table>
+              </div>
+
+              <div class="tab-content-panel" id="tab-panel-types">
+                <p class="tab-description">Available factory-milled edge and face profile finishes:</p>
+                <ul class="bullet-highlights-list" id="types-highlights-render"></ul>
+              </div>
+
+              <div class="tab-content-panel" id="tab-panel-about">
+                <p class="tab-description" id="about-material-text">Detailed architectural history and loading parameters.</p>
+              </div>
+            </div>
+
+            <div class="modal-action-footer">
+              <div class="modal-qty-controls">
+                <button class="qty-btn" id="modal-qty-minus">−</button>
+                <span class="qty-val" id="modal-qty-display">1</span>
+                <button class="qty-btn" id="modal-qty-plus">+</button>
+                <span class="qty-unit">SqFt</span>
+              </div>
+              <button class="btn btn-primary" id="modal-add-to-cart-action">
+                <i class="fa-solid fa-cart-plus"></i> Add to Batch
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="recommendations-container section-container">
+      <div class="section-header">
+        <span class="sub-heading">System Pairings</span>
+        <h2 class="section-title">Recommended Complementary Slabs</h2>
+      </div>
+      <div class="products-grid" id="recommendations-render-deck"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../../index.html" class="logo footer-logo">SBM<span class="logo-accent">&</span>G</a>
+          <p>Engineering premium workspace hardware and architectural surfacing essentials for builders worldwide.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SBM&G E-Commerce. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-consent-overlay" id="cookie-banner" aria-hidden="true">
+    <div class="cookie-consent-card">
+      <div class="cookie-icon-frame">
+        <i class="fa-solid fa-cookie-bite"></i>
+      </div>
+      <div class="cookie-text-frame">
+        <h3>Cookie &amp; Privacy Preferences</h3>
+        <p>We use encrypted session identifiers to secure your product selections, architectural batches, and checkout workflows. Choose your preference below.</p>
+      </div>
+      <div class="cookie-actions-frame">
+        <button class="btn btn-secondary btn-cookie-deny" id="cookie-deny-btn">Essential Only</button>
+        <button class="btn btn-primary btn-cookie-accept" id="cookie-accept-btn">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="Folder/scripts/script.js"></script>
+  <script type="module" src="Folder/scripts/ripplegrid.js"></script>
+  <script src="Folder/scripts/products.js"></script>
+
+  
+</body>
+</html>

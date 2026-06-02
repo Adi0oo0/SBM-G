@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBM&G | Secure Checkout</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Folder/styling/style.css">
+  <link rel="stylesheet" href="Folder/styling/checkout.css">
+</head>
+<body>
+
+  <header class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">SBM<span class="logo-accent">&</span>G</a>
+      <div class="checkout-secure-badge">
+        <i class="fa-solid fa-lock"></i> Secure SSL Checkout
+      </div>
+    </div>
+  </header>
+
+  <div id="ripple-bg"></div>
+
+  <main class="checkout-wrapper">
+    <div class="checkout-container">
+      
+      <!-- Left Column: Forms -->
+      <div class="checkout-forms">
+        <h1 class="checkout-title">Complete Your Order</h1>
+        
+        <form id="checkout-form" onsubmit="event.preventDefault(); processCheckout();">
+          
+          <!-- Contact Info -->
+          <section class="checkout-section">
+            <h2 class="section-title">1. Contact Information</h2>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" required placeholder="you@company.com">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" required placeholder="John">
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" required placeholder="Doe">
+              </div>
+            </div>
+          </section>
+
+          <!-- Shipping Info -->
+          <section class="checkout-section">
+            <h2 class="section-title">2. Shipping Address</h2>
+            <div class="form-group">
+              <label for="address">Street Address</label>
+              <input type="text" id="address" required placeholder="123 Engineering Blvd">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" required placeholder="Metropolis">
+              </div>
+              <div class="form-group">
+                <label for="zip">Zip / Postal Code</label>
+                <input type="text" id="zip" required placeholder="10001">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" required>
+                  <option value="US">United States</option>
+                  <option value="IN">India</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                  <option value="EU">European Union</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Payment Info -->
+          <section class="checkout-section">
+            <h2 class="section-title">3. Payment Method</h2>
+            <div class="payment-methods">
+              <label class="payment-option active">
+                <input type="radio" name="payment" checked>
+                <i class="fa-regular fa-credit-card"></i> Credit Card
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment">
+                <i class="fa-brands fa-paypal"></i> PayPal
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="card">Card Number</label>
+              <input type="text" id="card" required placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="exp">Expiration Date</label>
+                <input type="text" id="exp" required placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="password" id="cvv" required placeholder="123" maxlength="4">
+              </div>
+            </div>
+          </section>
+
+          <button type="submit" class="btn btn-primary place-order-btn" id="place-order-btn">
+            <i class="fa-solid fa-lock"></i> Place Order
+          </button>
+          
+        </form>
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <div class="checkout-summary">
+        <div class="summary-card">
+          <h2 class="summary-title">Order Summary</h2>
+          
+          <div class="summary-items" id="summary-items-list">
+            <!-- Dynamically populated by checkout.js -->
+          </div>
+
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping (Freight)</span>
+              <span id="summary-shipping">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Taxes (Estimated)</span>
+              <span id="summary-taxes">$0.00</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span class="total-price" id="summary-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="success-overlay" id="success-modal">
+    <div class="success-card">
+      <div class="success-icon"><i class="fa-solid fa-check-double"></i></div>
+      <h2>Order Confirmed!</h2>
+      <p>Your premium architectural order has been placed. You will receive an email shortly with your fabrication timeline and freight tracking info.</p>
+      <a href="../../index.html" class="btn btn-primary">Return to Home</a>
+    </div>
+  </div>
+
+  <script type="module" src="Folder/scripts/ripplegrid.js"></script>
+  <script src="Folder/scripts/checkout.js"></script>
+</body>
+</html>

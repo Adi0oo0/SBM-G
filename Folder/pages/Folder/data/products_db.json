@@ -1,0 +1,166 @@
+[
+  {
+    "id": "slab-01",
+    "title": "Carrara Bianco Imperial Marble",
+    "category": "marble",
+    "locations": ["bathroom", "living", "indoor"],
+    "tags": ["imported", "white", "classic", "premium"],
+    "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80",
+    "colors": [
+      { 
+        "hex": "#f0f0f0", 
+        "name": "Arctic White",
+        "images": [
+          "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1618220179428-22790b46a015?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      { 
+        "hex": "#e0e3e5", 
+        "name": "Muted Fog",
+        "images": [
+          "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ],
+    "sizes": ["12x12", "24x24", "Full Slab"],
+    "price": 245.00,
+    "badge": "Imported Class",
+    "specs": { "strength": "115 MPa", "absorption": "0.12%", "density": "2.71 g/cm³" },
+    "types": ["High-Gloss Polished Polish", "Satin Hone Velvet Finish", "Brushed Antiqued Face Profile"],
+    "about": "Sourced from historical Apuan Alps quarries..."
+  },
+  {
+    "id": "slab-02",
+    "title": "Blue Bahia Exotic Granite",
+    "category": "granite",
+    "locations": ["kitchen", "bathroom", "indoor"],
+    "tags": ["exotic", "blue", "premium", "statement"],
+    "image": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=600&q=80",
+    "colors": [
+      { 
+        "hex": "#2a4b7c", 
+        "name": "Deep Ocean Blue",
+        "images": [
+          "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1618220252344-8ec99ec624b1?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      { 
+        "hex": "#4a70a0", 
+        "name": "Azure Strike",
+        "images": [
+          "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1586041828039-b8d193d6d1dc?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ],
+    "sizes": ["12x24", "Full Slab", "Custom Counter Top"],
+    "price": 310.00,
+    "badge": "Rare Exotic",
+    "specs": { "strength": "180 MPa", "absorption": "0.03%", "density": "2.85 g/cm³" },
+    "types": ["High-Gloss Polished Polish", "Leathered Textured Slab"],
+    "about": "A breathtakingly rare granite quarried in Brazil, renowned for its vivid blue bedrock interspersed with intricate webbing of white and gold. Perfect for creating an undeniable focal point in luxury kitchens and master baths."
+  },
+  {
+    "id": "slab-03",
+    "title": "Calacatta Gold Engineered Quartz",
+    "category": "tile",
+    "locations": ["kitchen", "bathroom", "indoor"],
+    "tags": ["engineered", "white", "gold", "durable"],
+    "image": "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=600&q=80",
+    "colors": [
+      { 
+        "hex": "#fdfbf7", 
+        "name": "Warm Gold Vein",
+        "images": [
+          "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      { 
+        "hex": "#ffffff", 
+        "name": "Cool Silver Vein",
+        "images": [
+          "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1522273400909-fd1a8f77637e?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ],
+    "sizes": ["24x24", "36x36", "Slab"],
+    "price": 185.00,
+    "badge": "Designer Choice",
+    "specs": { "strength": "220 MPa", "absorption": "0.01%", "density": "2.35 g/cm³" },
+    "types": ["Polished Pore-Free Layer", "Honed Matte Profile"],
+    "about": "Mimicking the world's most sought-after Italian marble, this engineered quartz combines the stark white background and striking gold/silver veining of Calacatta with zero-porosity, stain-proof modern engineering."
+  },
+  {
+    "id": "slab-04",
+    "title": "Emerald Pearl Crystal Granite",
+    "category": "granite",
+    "locations": ["kitchen", "outdoor", "living"],
+    "tags": ["dark", "green", "crystalline", "heavy-duty"],
+    "image": "https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=600&q=80",
+    "colors": [
+      { 
+        "hex": "#1b2a22", 
+        "name": "Deep Emerald",
+        "images": [
+          "https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1550664890-c1e1331d27f8?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      { 
+        "hex": "#111412", 
+        "name": "Midnight Pearl",
+        "images": [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1618220179428-22790b46a015?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1596547609652-9fc5d8d591b3?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ],
+    "sizes": ["12x12", "Full Slab"],
+    "price": 210.00,
+    "badge": "High Reflectivity",
+    "specs": { "strength": "205 MPa", "absorption": "0.02%", "density": "2.98 g/cm³" },
+    "types": ["Mirrored Glass Polish", "Flamed Thermal Finish"],
+    "about": "Quarried in Norway, Emerald Pearl is an extraordinary dark syenite stone filled with reflective, iridescent feldspar crystals that shimmer brilliantly under directed lighting. Excellent for high-traffic and exterior facades."
+  },
+  {
+    "id": "slab-05",
+    "title": "Silver Romano Travertine",
+    "category": "marble",
+    "locations": ["outdoor", "bathroom", "living"],
+    "tags": ["classic", "grey", "textured", "outdoor"],
+    "image": "https://images.unsplash.com/photo-1586041828039-b8d193d6d1dc?auto=format&fit=crop&w=600&q=80",
+    "colors": [
+      { 
+        "hex": "#9c9f9e", 
+        "name": "Ash Silver",
+        "images": [
+          "https://images.unsplash.com/photo-1586041828039-b8d193d6d1dc?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      { 
+        "hex": "#8a837c", 
+        "name": "Warm Titanium",
+        "images": [
+          "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ],
+    "sizes": ["12x24", "18x18", "French Pattern"],
+    "price": 135.00,
+    "specs": { "strength": "85 MPa", "absorption": "0.45%", "density": "2.45 g/cm³" },
+    "types": ["Unfilled Brushed", "Filled & Honed", "Tumbled Edges"],
+    "about": "A linear, striated limestone formed by hot springs. The Silver Romano variety introduces cool greys, warm taupes, and striking horizontal banding. Highly recommended for premium pool deck coping and textured accent walls."
+  }
+]

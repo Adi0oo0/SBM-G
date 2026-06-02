@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBM&G | Wholesale Quote Request</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/reverie');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    #ripple-bg { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; background-color:#0a0a0a; }
+    body { background:transparent; font-family:'Inter',sans-serif; color:#fff; overflow-x:hidden; }
+
+    /* ── Navbar ── */
+    .navbar { background:#181818; box-shadow:0 4px 12px rgba(0,0,0,.4); border-bottom:1px solid #2a2a2a; position:sticky; top:0; z-index:1000; width:100%; }
+    .nav-container { max-width:1280px; margin:0 auto; padding:0 2rem; display:flex; justify-content:space-between; align-items:center; height:80px; }
+    .logo { font-size:1.5rem; font-weight:700; font-family:'REVERIE',sans-serif; color:#fff; text-decoration:none; letter-spacing:1px; }
+    .logo-accent { color:#888; font-weight:400; margin:0 2px; display:inline-block; transition:transform .5s cubic-bezier(.68,-.55,.265,1.55),color .3s ease; }
+    .logo:hover .logo-accent { transform:rotate(360deg); color:#e63946; }
+    .nav-menu { display:flex; }
+    .nav-list { display:flex; list-style:none; gap:2.5rem; }
+    .nav-link { text-decoration:none; color:#a0a0a0; font-size:.95rem; font-weight:500; transition:color .3s ease; position:relative; }
+    .nav-link::after { content:''; position:absolute; width:0%; height:2px; bottom:-6px; left:0; background:#fff; transition:width .3s ease; }
+    .nav-link:hover,.nav-link.active { color:#fff; }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    .nav-actions { display:flex; align-items:center; gap:1.5rem; }
+    .action-icon { color:#fff; font-size:1.25rem; text-decoration:none; position:relative; transition:transform .2s ease,color .2s ease; }
+    .action-icon:hover { transform:translateY(-2px); color:#ccc; }
+    .cart-badge { position:absolute; top:-8px; right:-10px; background:#e63946; color:#fff; font-size:.7rem; font-weight:700; width:18px; height:18px; display:flex; justify-content:center; align-items:center; border-radius:50%; border:2px solid #181818; }
+    .mobile-toggle { display:none; background:none; border:none; font-size:1.5rem; color:#fff; cursor:pointer; }
+
+    /* ── Shared ── */
+    .sub-heading { color:#e63946; font-size:.85rem; text-transform:uppercase; font-weight:700; letter-spacing:2px; display:block; margin-bottom:.5rem; }
+    .section-title { font-size:2.25rem; font-weight:700; color:#fff; }
+    .section-container { max-width:1280px; margin:0 auto; padding:6rem 2rem; }
+    .section-header { text-align:center; margin-bottom:3.5rem; }
+    .section-sub { color:#a0a0a0; font-size:1rem; margin-top:.75rem; }
+
+    /* ── Hero ── */
+    .quote-hero { min-height:calc(42vh - 80px); display:flex; align-items:center; justify-content:center; text-align:center; padding:4rem 2rem; position:relative; overflow:hidden; }
+    .quote-hero-inner { max-width:720px; position:relative; }
+    .hero-tag { background:rgba(230,57,70,.1); color:#e63946; padding:.4rem 1rem; border-radius:20px; font-size:.8rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; border:1px solid rgba(230,57,70,.2); display:inline-block; margin-bottom:1.5rem; }
+    .quote-hero-title { font-size:3rem; font-weight:700; line-height:1.15; color:#fff; letter-spacing:-.5px; margin-bottom:1.25rem; }
+    .quote-hero-sub { font-size:1.1rem; color:#a0a0a0; line-height:1.6; }
+
+    /* ── Why strip ── */
+    .why-section { background:rgba(10,10,10,.4); }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:2rem; }
+    .why-card { background:rgba(24,24,24,.65); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.05); padding:2.25rem 2rem; border-radius:8px; transition:transform .3s ease,border-color .3s ease; }
+    .why-card:hover { transform:translateY(-5px); border-color:rgba(230,57,70,.3); }
+    .why-icon { color:#e63946; font-size:1.75rem; margin-bottom:1.1rem; }
+    .why-card h3 { font-size:1.1rem; font-weight:600; margin-bottom:.6rem; }
+    .why-card p { color:#a0a0a0; font-size:.92rem; line-height:1.55; }
+
+    /* ── Tiers ── */
+    .tiers-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.75rem; }
+    .tier-card { background:rgba(24,24,24,.7); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.05); border-radius:8px; padding:2.5rem 2rem; position:relative; overflow:hidden; transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+    .tier-card:hover { transform:translateY(-5px); border-color:rgba(230,57,70,.25); box-shadow:0 10px 30px rgba(0,0,0,.3); }
+    .tier-card.featured { border-color:rgba(230,57,70,.4); box-shadow:0 0 30px rgba(230,57,70,.08); }
+    .tier-card.featured::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#e63946,#ff4d5a); }
+    .tier-badge { display:inline-block; background:#e63946; color:#fff; font-size:.72rem; font-weight:700; padding:.2rem .65rem; border-radius:4px; text-transform:uppercase; letter-spacing:1px; margin-bottom:1.25rem; }
+    .tier-name { font-size:1.35rem; font-weight:700; color:#fff; margin-bottom:.4rem; }
+    .tier-units { color:#a0a0a0; font-size:.9rem; margin-bottom:1.5rem; }
+    .tier-discount { font-size:2.75rem; font-weight:700; color:#fff; line-height:1; margin-bottom:.3rem; }
+    .tier-discount span { font-size:1rem; font-weight:500; color:#a0a0a0; }
+    .tier-note { color:#666; font-size:.85rem; margin-bottom:1.75rem; }
+    .tier-perks { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+    .tier-perks li { display:flex; align-items:flex-start; gap:.6rem; color:#a0a0a0; font-size:.9rem; line-height:1.45; }
+    .tier-perks li i { color:#e63946; font-size:.75rem; margin-top:.2rem; flex-shrink:0; }
+
+    /* ── Product Catalogue ── */
+    .catalogue-section { background:rgba(10,10,10,.4); }
+    .catalogue-intro { text-align:center; color:#a0a0a0; font-size:1rem; margin-top:.75rem; max-width:600px; margin-left:auto; margin-right:auto; line-height:1.6; }
+    .catalogue-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.5rem; margin-top:3rem; }
+
+    .prod-card {
+      background:rgba(24,24,24,.7); border:2px solid rgba(255,255,255,.06); border-radius:10px;
+      overflow:hidden; cursor:pointer; transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+      position:relative; user-select:none;
+    }
+    .prod-card:hover { transform:translateY(-4px); border-color:rgba(230,57,70,.3); box-shadow:0 8px 24px rgba(0,0,0,.35); }
+    .prod-card.selected { border-color:#e63946; box-shadow:0 0 20px rgba(230,57,70,.2); }
+    .prod-card.selected .prod-check { opacity:1; transform:scale(1); }
+
+    .prod-swatch {
+      height:160px; width:100%; display:block; position:relative;
+      background-size:cover; background-position:center;
+    }
+    .prod-check {
+      position:absolute; top:10px; right:10px; width:28px; height:28px;
+      background:#e63946; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:.75rem; color:#fff; opacity:0; transform:scale(.6);
+      transition:opacity .2s ease,transform .25s cubic-bezier(.34,1.56,.64,1);
+      box-shadow:0 2px 8px rgba(230,57,70,.5);
+    }
+    .prod-body { padding:1.1rem 1rem 1.25rem; }
+    .prod-name { font-size:.98rem; font-weight:600; color:#fff; margin-bottom:.3rem; }
+    .prod-tag { font-size:.75rem; color:#a0a0a0; text-transform:uppercase; letter-spacing:.8px; }
+    .prod-type-dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:.4rem; vertical-align:middle; }
+
+    /* selection bar */
+    .selection-bar {
+      position:sticky; bottom:0; z-index:100;
+      background:rgba(20,20,20,.92); backdrop-filter:blur(14px);
+      border-top:1px solid rgba(255,255,255,.07);
+      padding:.85rem 2rem; display:flex; align-items:center; justify-content:space-between;
+      gap:1rem; flex-wrap:wrap;
+      transform:translateY(100%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .selection-bar.visible { transform:translateY(0); }
+    .sel-left { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+    .sel-label { font-size:.88rem; color:#a0a0a0; }
+    .sel-chips { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .sel-chip {
+      background:rgba(230,57,70,.12); color:#e63946; font-size:.78rem; font-weight:600;
+      border:1px solid rgba(230,57,70,.3); border-radius:20px; padding:.25rem .7rem;
+      display:flex; align-items:center; gap:.35rem; cursor:pointer; transition:background .2s ease;
+    }
+    .sel-chip:hover { background:rgba(230,57,70,.22); }
+    .sel-chip i { font-size:.65rem; }
+    .btn-proceed {
+      background:#e63946; color:#fff; border:none; font-family:inherit;
+      font-size:.9rem; font-weight:600; padding:.7rem 1.5rem; border-radius:5px;
+      cursor:pointer; transition:all .25s ease; display:inline-flex; align-items:center; gap:.6rem;
+      white-space:nowrap;
+    }
+    .btn-proceed:hover { background:#ff4d5a; transform:translateY(-2px); box-shadow:0 4px 14px rgba(230,57,70,.4); }
+
+    /* ── Process ── */
+    .process-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); border:1px solid rgba(255,255,255,.05); border-radius:8px; overflow:hidden; }
+    .process-step { padding:2.5rem 2rem; background:rgba(24,24,24,.5); border-right:1px solid rgba(255,255,255,.05); transition:background .3s ease; }
+    .process-step:last-child { border-right:none; }
+    .process-step:hover { background:rgba(24,24,24,.8); }
+    .step-number { font-size:3rem; font-weight:700; color:rgba(230,57,70,.15); font-family:'REVERIE',sans-serif; line-height:1; margin-bottom:1rem; display:block; }
+    .process-step h3 { font-size:1.1rem; font-weight:600; color:#fff; margin-bottom:.6rem; }
+    .process-step p { color:#a0a0a0; font-size:.9rem; line-height:1.55; }
+
+    /* ── Form section ── */
+    .form-section { background:rgba(10,10,10,.4); }
+    .form-layout { display:grid; grid-template-columns:1fr 1.6fr; gap:4rem; align-items:start; }
+    .form-info h2 { font-size:2rem; font-weight:700; color:#fff; margin-bottom:1rem; line-height:1.25; }
+    .form-info p { color:#a0a0a0; font-size:.95rem; line-height:1.65; margin-bottom:2rem; }
+    .contact-list { list-style:none; display:flex; flex-direction:column; gap:1.1rem; }
+    .contact-list li { display:flex; align-items:center; gap:.9rem; color:#a0a0a0; font-size:.92rem; }
+    .contact-list li i { color:#e63946; width:18px; text-align:center; font-size:1rem; }
+    .contact-list a { color:#a0a0a0; text-decoration:none; transition:color .2s ease; }
+    .contact-list a:hover { color:#fff; }
+
+    .quote-form-card { background:rgba(24,24,24,.65); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.05); border-radius:8px; padding:2.75rem; }
+
+    /* selected products summary in form */
+    .selected-summary {
+      background:rgba(230,57,70,.05); border:1px solid rgba(230,57,70,.2); border-radius:6px;
+      padding:1rem 1.25rem; margin-bottom:1.5rem;
+    }
+    .selected-summary-label { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.9px; color:#e63946; margin-bottom:.65rem; display:flex; align-items:center; gap:.5rem; }
+    .summary-chips { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .summary-chip { background:rgba(230,57,70,.1); color:#fff; font-size:.8rem; border:1px solid rgba(230,57,70,.25); border-radius:14px; padding:.2rem .65rem; }
+    .no-prod-warning { color:#e63946; font-size:.82rem; margin-top:.5rem; display:none; }
+
+    /* Specification Alert Box */
+    .spec-alert {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid #e63946;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .spec-alert p {
+      color: #ccc;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .spec-alert strong {
+      color: #fff;
+    }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+    .form-group { display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.25rem; }
+    .form-group label { font-size:.82rem; font-weight:600; color:#888; text-transform:uppercase; letter-spacing:.8px; }
+    .form-group input,.form-group select,.form-group textarea { background:#121212; border:1px solid #2a2a2a; padding:.85rem 1rem; color:#fff; border-radius:4px; font-family:inherit; font-size:.95rem; transition:border-color .2s ease,box-shadow .2s ease; outline:none; width:100%; }
+    .form-group input::placeholder,.form-group textarea::placeholder { color:#444; }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:#e63946; box-shadow:0 0 0 3px rgba(230,57,70,.08); }
+    .form-group select { appearance:none; cursor:pointer; }
+    .form-group select option { background:#181818; }
+    .form-group textarea { resize:vertical; min-height:110px; }
+    .select-wrapper { position:relative; }
+    .select-wrapper::after { content:'\f078'; font-family:'Font Awesome 6 Free'; font-weight:900; position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:#666; pointer-events:none; font-size:.75rem; }
+
+    .form-submit-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; margin-top:.75rem; flex-wrap:wrap; }
+    .form-disclaimer { color:#555; font-size:.82rem; line-height:1.4; max-width:260px; }
+    .form-disclaimer i { margin-right:.3rem; }
+    .btn-submit { background:#e63946; color:#fff; border:none; font-family:inherit; font-size:.95rem; font-weight:600; padding:.9rem 2.25rem; border-radius:4px; cursor:pointer; transition:all .3s ease; display:inline-flex; align-items:center; gap:.7rem; }
+    .btn-submit:hover { background:#ff4d5a; transform:translateY(-2px); box-shadow:0 4px 15px rgba(230,57,70,.4); }
+    .btn-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; box-shadow:none; }
+
+    .form-success { display:none; text-align:center; padding:3rem 1rem; }
+    .success-icon { width:72px; height:72px; background:rgba(230,57,70,.1); border:1px solid rgba(230,57,70,.3); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:1.75rem; color:#e63946; }
+    .form-success h3 { font-size:1.5rem; font-weight:700; margin-bottom:.75rem; }
+    .form-success p { color:#a0a0a0; font-size:.95rem; line-height:1.6; max-width:360px; margin:0 auto; }
+
+    /* ── Footer ── */
+    .footer { background:#0f0f0f; border-top:1px solid #2a2a2a; padding-top:5rem; padding-bottom:2.5rem; position:relative; z-index:5; }
+    .footer-container { max-width:1280px; margin:0 auto; padding:0 2rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr repeat(2,1fr) 2fr; gap:3rem; margin-bottom:4rem; }
+    .footer-brand p { color:#a0a0a0; font-size:.95rem; line-height:1.6; margin-top:1.25rem; margin-bottom:1.5rem; max-width:320px; }
+    .footer-logo { font-family:'REVERIE',sans-serif; }
+    .social-links { display:flex; gap:1.25rem; }
+    .social-links a { color:#a0a0a0; font-size:1.2rem; transition:color .2s ease,transform .2s ease; }
+    .social-links a:hover { color:#e63946; transform:translateY(-2px); }
+    .footer-links h3,.footer-newsletter h3 { font-size:1.05rem; font-weight:600; color:#fff; margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:.5px; }
+    .footer-links ul { list-style:none; }
+    .footer-links li { margin-bottom:.85rem; }
+    .footer-links a { color:#a0a0a0; text-decoration:none; font-size:.95rem; transition:color .2s ease; }
+    .footer-links a:hover { color:#fff; }
+    .footer-newsletter p { color:#a0a0a0; font-size:.95rem; line-height:1.6; margin-bottom:1.25rem; }
+    .newsletter-form { display:flex; position:relative; }
+    .newsletter-form input { width:100%; background:#181818; border:1px solid #2a2a2a; padding:.85rem 3.5rem .85rem 1rem; color:#fff; border-radius:4px; font-family:inherit; font-size:.95rem; transition:border-color .2s ease; outline:none; }
+    .newsletter-form input:focus { border-color:#e63946; }
+    .newsletter-form button { position:absolute; right:4px; top:4px; bottom:4px; background:#e63946; color:#fff; border:none; padding:0 1.25rem; border-radius:4px; cursor:pointer; transition:background .2s ease; }
+    .newsletter-form button:hover { background:#ff4d5a; }
+    .footer-bottom { border-top:1px solid #2a2a2a; padding-top:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; }
+    .footer-bottom p { color:#666; font-size:.9rem; }
+    .footer-legal { display:flex; gap:2rem; }
+    .footer-legal a { color:#666; text-decoration:none; font-size:.9rem; transition:color .2s ease; }
+    .footer-legal a:hover { color:#a0a0a0; }
+
+    /* ── Cookie ── */
+    .cookie-consent-overlay { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%); z-index:9999; width:calc(100% - 3rem); max-width:680px; animation:slideUp .4s ease forwards; }
+    @keyframes slideUp { from{opacity:0;transform:translateX(-50%) translateY(20px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+    .cookie-consent-card { background:#181818; border:1px solid #2a2a2a; border-radius:8px; padding:1.5rem 2rem; display:flex; align-items:center; gap:1.25rem; box-shadow:0 8px 32px rgba(0,0,0,.5); flex-wrap:wrap; }
+    .cookie-icon-frame { color:#e63946; font-size:1.5rem; flex-shrink:0; }
+    .cookie-text-frame { flex:1; min-width:180px; }
+    .cookie-text-frame h3 { font-size:.95rem; font-weight:600; margin-bottom:.3rem; }
+    .cookie-text-frame p { color:#a0a0a0; font-size:.82rem; line-height:1.5; }
+    .cookie-actions-frame { display:flex; gap:.75rem; flex-shrink:0; }
+    .btn-cookie-deny,.btn-cookie-accept { padding:.6rem 1.2rem; font-size:.85rem; font-weight:600; border-radius:4px; cursor:pointer; transition:all .2s ease; font-family:inherit; }
+    .btn-cookie-deny { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.2); }
+    .btn-cookie-deny:hover { background:rgba(255,255,255,.05); border-color:#fff; }
+    .btn-cookie-accept { background:#e63946; color:#fff; border:none; }
+    .btn-cookie-accept:hover { background:#ff4d5a; }
+
+    /* ── Responsive ── */
+    @media (max-width:900px) {
+      .mobile-toggle { display:block; }
+      .nav-menu { position:absolute; top:80px; left:-100%; width:100%; height:calc(100vh - 80px); background:#181818; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:2rem; transition:left .4s ease; box-shadow:0 10px 10px rgba(0,0,0,.5); border-top:1px solid #2a2a2a; }
+      .nav-menu.active { left:0; }
+      .nav-list { flex-direction:column; gap:2rem; text-align:center; }
+      .nav-link { font-size:1.2rem; }
+      .section-container { padding:4rem 1.5rem; }
+      .quote-hero-title { font-size:2.25rem; }
+      .form-layout { grid-template-columns:1fr; gap:2.5rem; }
+      .form-row { grid-template-columns:1fr; }
+      .form-submit-row { flex-direction:column; align-items:stretch; }
+      .btn-submit { justify-content:center; }
+      .process-grid { grid-template-columns:1fr; }
+      .process-step { border-right:none; border-bottom:1px solid rgba(255,255,255,.05); }
+      .process-step:last-child { border-bottom:none; }
+      .footer-grid { grid-template-columns:1fr; gap:2.5rem; }
+      .footer-brand p { max-width:100%; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+      .catalogue-grid { grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); }
+    }
+    @media (max-width:600px) {
+      .quote-hero-title { font-size:1.9rem; }
+      .quote-form-card { padding:1.75rem 1.25rem; }
+      .cookie-consent-card { flex-direction:column; text-align:center; }
+      .cookie-actions-frame { width:100%; justify-content:center; }
+      .catalogue-grid { grid-template-columns:repeat(2,1fr); gap:1rem; }
+      .prod-swatch { height:120px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="ripple-bg"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">SBM<span class="logo-accent">&</span>G</a>
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="../../index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="quote.html" class="nav-link active">Quote</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="products.html" class="action-icon" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="#" class="action-icon" aria-label="Profile"><i class="fa-regular fa-user"></i></a>
+        <button class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="quote-hero">
+      <div class="quote-hero-inner">
+        <span class="hero-tag">Wholesale Program</span>
+        <h1 class="quote-hero-title">Premium Stone, Priced for Business</h1>
+        <p class="quote-hero-sub">Select the materials you need, fill in your business details, and our wholesale team will respond with a custom quote within 24 hours.</p>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="section-container">
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-tags"></i></div>
+            <h3>Volume Discounts</h3>
+            <p>Tiered pricing unlocks automatically based on order size — up to 30% off standard rates on qualifying quantities.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+            <h3>Dedicated Account Manager</h3>
+            <p>Every wholesale client gets a personal contact who handles quotes, logistics, and after-sales support from start to finish.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <h3>Flexible Minimum Orders</h3>
+            <p>Mix and match across our full stone catalogue. No need to commit to a single variety — bundle granites, marbles, and quartzites freely.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-file-invoice"></i></div>
+            <h3>NET-30 Payment Terms</h3>
+            <p>Approved business accounts qualify for NET-30 invoicing, giving your team the flexibility to process payments on your schedule.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-container">
+        <div class="section-header">
+          <span class="sub-heading">Wholesale Tiers</span>
+          <h2 class="section-title">Volume Discount Structure</h2>
+        </div>
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <div class="tier-name">Starter</div>
+            <div class="tier-units">1 – 5 Units</div>
+            <div class="tier-discount">10% <span>off standard rate</span></div>
+            <div class="tier-note">Per qualifying material</div>
+            <ul class="tier-perks">
+              <li><i class="fa-solid fa-circle-check"></i> Standard lead times</li>
+              <li><i class="fa-solid fa-circle-check"></i> Email support channel</li>
+              <li><i class="fa-solid fa-circle-check"></i> Mix materials freely</li>
+              <li><i class="fa-solid fa-circle-check"></i> Quality certification included</li>
+            </ul>
+          </div>
+          <div class="tier-card featured">
+            <span class="tier-badge">Most Popular</span>
+            <div class="tier-name">Business</div>
+            <div class="tier-units">6 – 25 Units</div>
+            <div class="tier-discount">20% <span>off standard rate</span></div>
+            <div class="tier-note">Per qualifying material</div>
+            <ul class="tier-perks">
+              <li><i class="fa-solid fa-circle-check"></i> Priority order processing</li>
+              <li><i class="fa-solid fa-circle-check"></i> Dedicated account manager</li>
+              <li><i class="fa-solid fa-circle-check"></i> Custom cut & finish options</li>
+              <li><i class="fa-solid fa-circle-check"></i> NET-30 payment terms</li>
+              <li><i class="fa-solid fa-circle-check"></i> Sample slabs available</li>
+            </ul>
+          </div>
+          <div class="tier-card">
+            <div class="tier-name">Enterprise</div>
+            <div class="tier-units">26+ Units</div>
+            <div class="tier-discount">30% <span>off standard rate</span></div>
+            <div class="tier-note">Per qualifying material</div>
+            <ul class="tier-perks">
+              <li><i class="fa-solid fa-circle-check"></i> Negotiated custom pricing</li>
+              <li><i class="fa-solid fa-circle-check"></i> White-glove freight logistics</li>
+              <li><i class="fa-solid fa-circle-check"></i> On-site consultation</li>
+              <li><i class="fa-solid fa-circle-check"></i> Extended quality warranty</li>
+              <li><i class="fa-solid fa-circle-check"></i> Private quarry sourcing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="sub-heading">Available Materials</span>
+          <h2 class="section-title">Select Products for Your Quote</h2>
+          <p class="catalogue-intro">Click any material below to add it to your quote request. You can select multiple. Once done, scroll down or click "Proceed to Quote Form".</p>
+        </div>
+
+        <div class="catalogue-grid" id="catalogue-grid">
+
+          <div class="prod-card" data-id="brown-granite" data-name="Brown Granite" data-type="Granite">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#5c3d2e 0%,#7a5038 30%,#4a2e1a 60%,#6b4226 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.18">
+                <filter id="noise1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise1)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Brown Granite</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#8B5E3C"></span>Granite</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="black-granite" data-name="Black Galaxy Granite" data-type="Granite">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#0d0d0d 0%,#1a1a1a 40%,#0a0a0a 70%,#1c1c1c 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.3">
+                <filter id="noise2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise2)"/>
+              </svg>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;">
+                <circle cx="30%" cy="40%" r="2" fill="gold" opacity=".7"/>
+                <circle cx="55%" cy="25%" r="1.5" fill="gold" opacity=".6"/>
+                <circle cx="70%" cy="60%" r="2.5" fill="gold" opacity=".8"/>
+                <circle cx="20%" cy="70%" r="1.5" fill="gold" opacity=".5"/>
+                <circle cx="80%" cy="35%" r="1.5" fill="gold" opacity=".6"/>
+                <circle cx="45%" cy="75%" r="2" fill="gold" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Black Galaxy Granite</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#555"></span>Granite</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="red-granite" data-name="Red Multi Granite" data-type="Granite">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#7a1e1e 0%,#9e3030 35%,#6a1515 65%,#8b2525 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.2">
+                <filter id="noise3"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise3)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Red Multi Granite</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#9e3030"></span>Granite</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="grey-granite" data-name="Steel Grey Granite" data-type="Granite">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#5a5a5a 0%,#6e6e6e 30%,#484848 60%,#626262 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.25">
+                <filter id="noise4"><feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise4)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Steel Grey Granite</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#6e6e6e"></span>Granite</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="white-marble" data-name="Carrara White Marble" data-type="Marble">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#f5f0eb 0%,#e8e2d8 40%,#ede7de 70%,#f0ebe3 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.35">
+                <path d="M10 20 Q60 50 120 30 T220 60" stroke="#b0a89a" stroke-width="1.5" fill="none"/>
+                <path d="M30 80 Q80 60 150 90 T250 70" stroke="#b0a89a" stroke-width="1" fill="none"/>
+                <path d="M5 140 Q70 120 130 150" stroke="#b0a89a" stroke-width="1.2" fill="none"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Carrara White Marble</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#d0ccc4"></span>Marble</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="green-marble" data-name="Forest Green Marble" data-type="Marble">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#2d5a3d 0%,#3a7050 35%,#1f4a2e 65%,#336045 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.25">
+                <filter id="noise5"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise5)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Forest Green Marble</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#3a7050"></span>Marble</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="beige-travertine" data-name="Beige Travertine" data-type="Travertine">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#c9a97a 0%,#d4b889 35%,#b89660 65%,#c8a878 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.2">
+                <filter id="noise6"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise6)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Beige Travertine</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#c9a97a"></span>Travertine</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="grey-quartzite" data-name="Silver Grey Quartzite" data-type="Quartzite">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#7a8a9a 0%,#8e9dac 30%,#6a7a8a 60%,#7e8e9e 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.22">
+                <filter id="noise7"><feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise7)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Silver Grey Quartzite</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#8e9dac"></span>Quartzite</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="yellow-sandstone" data-name="Yellow Sandstone" data-type="Sandstone">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#c8a840 0%,#d4b84a 35%,#b89430 65%,#cca83e 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.18">
+                <filter id="noise8"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise8)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Yellow Sandstone</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#c8a840"></span>Sandstone</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="blue-limestone" data-name="Blue Limestone" data-type="Limestone">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#3a5a7a 0%,#4a6a8a 35%,#2e4a6a 65%,#3e5e7e 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.2">
+                <filter id="noise9"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise9)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Blue Limestone</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#4a6a8a"></span>Limestone</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="pink-granite" data-name="Rosy Pink Granite" data-type="Granite">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#b07080 0%,#c08090 35%,#9a6070 65%,#b07885 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.2">
+                <filter id="noise10"><feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise10)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Rosy Pink Granite</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#c08090"></span>Granite</div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-id="black-slate" data-name="Black Slate" data-type="Slate">
+            <div class="prod-swatch" style="background:linear-gradient(135deg,#1c2020 0%,#252b2b 35%,#141818 65%,#1e2424 100%); position:relative;">
+              <div class="prod-check"><i class="fa-solid fa-check"></i></div>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0;opacity:.35">
+                <filter id="noise11"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+                <rect width="100%" height="100%" filter="url(#noise11)"/>
+              </svg>
+            </div>
+            <div class="prod-body">
+              <div class="prod-name">Black Slate</div>
+              <div class="prod-tag"><span class="prod-type-dot" style="background:#555"></span>Slate</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="selection-bar" id="selection-bar">
+        <div class="sel-left">
+          <span class="sel-label">Selected:</span>
+          <div class="sel-chips" id="sel-chips"></div>
+        </div>
+        <button class="btn-proceed" id="btn-proceed">
+          <i class="fa-solid fa-arrow-down"></i> Proceed to Quote Form
+        </button>
+      </div>
+    </section>
+
+    <section style="background:rgba(10,10,10,.4);">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="sub-heading">The Process</span>
+          <h2 class="section-title">From Request to Delivery</h2>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-number">01</span>
+            <h3>Select Your Materials</h3>
+            <p>Browse our wholesale stone catalogue above and click any materials you are interested in.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-number">02</span>
+            <h3>Submit Your Quote</h3>
+            <p>Fill in your business details and requirements. Our team reviews and responds within 1–2 business days.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-number">03</span>
+            <h3>Confirm & Configure</h3>
+            <p>Approve your quote, finalise dimensions, finishes, and payment terms with your account manager.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-number">04</span>
+            <h3>Dispatch & Support</h3>
+            <p>Order is picked, packed, and shipped with full tracking. Your manager stays available post-delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="quote-form-section">
+      <div class="section-container">
+        <div class="form-layout">
+
+          <div class="form-info">
+            <span class="sub-heading">Get a Quote</span>
+            <h2>Tell Us About Your Order</h2>
+            <p>Complete the form and our wholesale team will get back to you with a personalised quote — usually within 24 hours on business days.</p>
+            <ul class="contact-list">
+              <li><i class="fa-solid fa-envelope"></i><a href="mailto:wholesale@sbmg.com">wholesale@sbmg.com</a></li>
+              <li><i class="fa-solid fa-phone"></i><a href="tel:+1800000000">+1 (800) 000-0000</a></li>
+              <li><i class="fa-regular fa-clock"></i>Mon–Fri, 9:00 AM – 6:00 PM EST</li>
+              <li><i class="fa-solid fa-location-dot"></i>Available worldwide. Freight partners in EU, UK, US &amp; APAC.</li>
+            </ul>
+          </div>
+
+          <div class="quote-form-card">
+            <form id="quote-form" novalidate>
+
+              <div class="selected-summary" id="selected-summary">
+                <div class="selected-summary-label"><i class="fa-solid fa-layer-group"></i> Selected Materials</div>
+                <div class="summary-chips" id="summary-chips">
+                  <span style="color:#555;font-size:.82rem;font-style:italic;">No materials selected yet — <a href="#catalogue" style="color:#e63946;text-decoration:none;">choose above ↑</a></span>
+                </div>
+                <p class="no-prod-warning" id="no-prod-warning"><i class="fa-solid fa-triangle-exclamation"></i> Please select at least one material from the catalogue above.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name">First Name *</label>
+                  <input type="text" id="first-name" placeholder="First Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="last-name">Last Name *</label>
+                  <input type="text" id="last-name" placeholder="Last Name" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Business Email *</label>
+                  <input type="email" id="email" placeholder="xyz@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" placeholder="+91 0123456789">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="company">Company / Organisation *</label>
+                  <input type="text" id="company" placeholder="Acme Corp" required>
+                </div>
+                <div class="form-group">
+                  <label for="country">Country *</label>
+                  <div class="select-wrapper">
+                    <select id="country" required>
+                      <option value="" disabled selected>Select country…</option>
+                      <option>Nepal</option>
+                      <option>India</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="spec-alert">
+                <p><i class="fa-solid fa-circle-info" style="color: #e63946; margin-right: 0.4rem;"></i> <strong>Standard Unit Dimensions:</strong> 1 Unit of any marble or granite equals a custom raw architectural slab measuring roughly <strong>20 &times; 9 feet</strong> with a premium thickness configuration of <strong>2 &ndash; 4 inches</strong>.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="order-type">Order Purpose *</label>
+                  <div class="select-wrapper">
+                    <select id="order-type" required>
+                      <option value="" disabled selected>Select purpose…</option>
+                      <option>Commercial Construction</option>
+                      <option>Residential Development</option>
+                      <option>Landscaping / Outdoor</option>
+                      <option>Interior Design / Fit-out</option>
+                      <option>Reseller / Distribution</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="quantity">Estimated Quantity *</label>
+                  <div class="select-wrapper">
+                    <select id="quantity" required>
+                      <option value="" disabled selected>Select units range…</option>
+                      <option>1 – 5 Units</option>
+                      <option>6 – 15 Units</option>
+                      <option>16 – 25 Units</option>
+                      <option>26 – 50 Units</option>
+                      <option>50+ Units</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="finish">Preferred Finish</label>
+                <div class="select-wrapper">
+                  <select id="finish">
+                    <option value="" disabled selected>Select finish…</option>
+                    <option>Polished</option>
+                    <option>Honed / Matte</option>
+                    <option>Brushed / Leathered</option>
+                    <option>Flamed / Textured</option>
+                    <option>Not sure / Open to advice</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="timeline">Desired Delivery Timeline</label>
+                <div class="select-wrapper">
+                  <select id="timeline">
+                    <option value="" disabled selected>Select timeline…</option>
+                    <option>As soon as possible</option>
+                    <option>Within 2 weeks</option>
+                    <option>Within 1 month</option>
+                    <option>1 – 3 months</option>
+                    <option>Flexible / Planning stage</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Additional Notes / Custom Requirements</label>
+                <textarea id="notes" placeholder="Tell us about specific dimensions, custom cuts, project site, or anything else we should know…"></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <p class="form-disclaimer"><i class="fa-solid fa-lock"></i> Your data is encrypted and never shared with third parties.</p>
+                <button type="submit" class="btn-submit" id="submit-btn">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Quote Request
+                </button>
+              </div>
+
+            </form>
+
+            <div class="form-success" id="form-success">
+              <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+              <h3>Request Received!</h3>
+              <p>Thank you — our wholesale team will review your enquiry and reach out within 1–2 business days with a tailored stone pricing proposal.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../../index.html" class="logo footer-logo">SBM<span class="logo-accent">&</span>G</a>
+          <p>Supplying premium natural stone and architectural materials to builders, designers, and developers worldwide.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h3>Materials</h3>
+          <ul>
+            <li><a href="#">Granites</a></li>
+            <li><a href="#">Marbles</a></li>
+            <li><a href="#">Quartzites</a></li>
+            <li><a href="#">Slates &amp; Limestones</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Our Quarries</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h3>Stay Updated</h3>
+          <p>Subscribe for new material arrivals, project spotlights, and wholesale price updates.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SBM&amp;G. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-consent-overlay" id="cookie-banner">
+    <div class="cookie-consent-card">
+      <div class="cookie-icon-frame"><i class="fa-solid fa-cookie-bite"></i></div>
+      <div class="cookie-text-frame">
+        <h3>Cookie &amp; Privacy Preferences</h3>
+        <p>We use encrypted session identifiers to secure your selections and form submissions.</p>
+      </div>
+      <div class="cookie-actions-frame">
+        <button class="btn-cookie-deny" id="cookie-deny-btn">Essential Only</button>
+        <button class="btn-cookie-accept" id="cookie-accept-btn">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="Folder/scripts/ripplegrid.js"></script>
+  <script>
+    const toggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    if (toggle && navMenu) {
+      const icon = toggle.querySelector('i');
+      toggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-xmark');
+      });
+      document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        icon.classList.add('fa-bars'); icon.classList.remove('fa-xmark');
+      }));
+    }
+
+    const banner = document.getElementById('cookie-banner');
+    if (localStorage.getItem('sbmg_cookie_pref')) banner.style.display = 'none';
+    document.getElementById('cookie-accept-btn').addEventListener('click', () => { localStorage.setItem('sbmg_cookie_pref','all'); banner.style.display='none'; });
+    document.getElementById('cookie-deny-btn').addEventListener('click', () => { localStorage.setItem('sbmg_cookie_pref','essential'); banner.style.display='none'; });
+
+    const selectedProducts = new Map();
+    const cards = document.querySelectorAll('.prod-card');
+    const selBar = document.getElementById('selection-bar');
+    const selChips = document.getElementById('sel-chips');
+    const summaryChips = document.getElementById('summary-chips');
+
+    function refreshUI() {
+      if (selectedProducts.size > 0) selBar.classList.add('visible');
+      else selBar.classList.remove('visible');
+
+      selChips.innerHTML = '';
+      selectedProducts.forEach((name, id) => {
+        const chip = document.createElement('span');
+        chip.className = 'sel-chip';
+        chip.innerHTML = `${name} <i class="fa-solid fa-xmark"></i>`;
+        chip.addEventListener('click', () => { removeProduct(id); });
+        selChips.appendChild(chip);
+      });
+
+      if (selectedProducts.size === 0) {
+        summaryChips.innerHTML = '<span style="color:#555;font-size:.82rem;font-style:italic;">No materials selected yet — <a href="#catalogue" style="color:#e63946;text-decoration:none;">choose above ↑</a></span>';
+      } else {
+        summaryChips.innerHTML = '';
+        selectedProducts.forEach((name) => {
+          const c = document.createElement('span');
+          c.className = 'summary-chip';
+          c.textContent = name;
+          summaryChips.appendChild(c);
+        });
+      }
+    }
+
+    function removeProduct(id) {
+      selectedProducts.delete(id);
+      document.querySelector(`.prod-card[data-id="${id}"]`).classList.remove('selected');
+      refreshUI();
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.id, name = card.dataset.name;
+        if (selectedProducts.has(id)) {
+          selectedProducts.delete(id);
+          card.classList.remove('selected');
+        } else {
+          selectedProducts.set(id, name);
+          card.classList.add('selected');
+        }
+        refreshUI();
+      });
+    });
+
+    document.getElementById('btn-proceed').addEventListener('click', () => {
+      document.getElementById('quote-form-section').scrollIntoView({ behavior:'smooth' });
+    });
+
+    const form = document.getElementById('quote-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('form-success');
+    const noProdWarn = document.getElementById('no-prod-warning');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+
+      if (selectedProducts.size === 0) {
+        noProdWarn.style.display = 'block';
+        document.getElementById('catalogue').scrollIntoView({ behavior:'smooth' });
+        valid = false;
+      } else { noProdWarn.style.display = 'none'; }
+
+      form.querySelectorAll('[required]').forEach(f => {
+        f.style.borderColor = '';
+        if (!f.value.trim()) { f.style.borderColor = '#e63946'; valid = false; }
+      });
+
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+      setTimeout(() => { form.style.display = 'none'; successMsg.style.display = 'block'; }, 1400);
+    });
+
+    form.querySelectorAll('input, select, textarea').forEach(f => {
+      f.addEventListener('input', () => { f.style.borderColor = ''; });
+    });
+  </script>
+</body>
+</html>
